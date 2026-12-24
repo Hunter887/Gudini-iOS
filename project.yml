@@ -1,0 +1,121 @@
+name: Gudini
+options:
+  bundleIdPrefix: com.gudini.vpn
+  deploymentTarget:
+    iOS: "16.0"
+  xcodeVersion: "16.0"
+  createIntermediateGroups: true
+  defaultConfig: Release
+
+settings:
+  base:
+    SWIFT_VERSION: "5.9"
+    MARKETING_VERSION: "1.8.3"
+    CURRENT_PROJECT_VERSION: "1"
+    TARGETED_DEVICE_FAMILY: "1,2"
+    ENABLE_BITCODE: "NO"
+    DEVELOPMENT_TEAM: ""
+    CODE_SIGN_STYLE: Automatic
+
+packages: {}
+
+targets:
+  Gudini:
+    type: application
+    platform: iOS
+    deploymentTarget: "16.0"
+    sources:
+      - path: GudiniApp
+      - path: Shared
+    resources:
+      - path: GudiniApp/Assets.xcassets
+    info:
+      path: GudiniApp/Info.plist
+      properties:
+        CFBundleDisplayName: Gudini
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        UILaunchScreen:
+          UIColorName: LaunchBackground
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+        UISupportedInterfaceOrientations~ipad:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
+        UIUserInterfaceStyle: Dark
+        LSRequiresIPhoneOS: true
+        ITSAppUsesNonExemptEncryption: true
+    entitlements:
+      path: GudiniApp/Gudini.entitlements
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.gudini.vpn
+        INFOPLIST_FILE: GudiniApp/Info.plist
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+    dependencies:
+      - target: GudiniTunnel
+        embed: true
+      - sdk: NetworkExtension.framework
+
+  GudiniUI:
+    type: application
+    platform: iOS
+    deploymentTarget: "16.0"
+    sources:
+      - path: GudiniApp
+      - path: Shared
+    resources:
+      - path: GudiniApp/Assets.xcassets
+    info:
+      path: GudiniApp/Info.plist
+      properties:
+        CFBundleDisplayName: Gudini UI
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        UILaunchScreen:
+          UIColorName: LaunchBackground
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+        UISupportedInterfaceOrientations~ipad:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
+        UIUserInterfaceStyle: Dark
+        LSRequiresIPhoneOS: true
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.gudini.vpn.ui
+        INFOPLIST_FILE: GudiniApp/Info.plist
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+        SWIFT_ACTIVE_COMPILATION_CONDITIONS: $(inherited) GUDINI_UI_ONLY
+
+  GudiniTunnel:
+    type: app-extension
+    platform: iOS
+    deploymentTarget: "16.0"
+    sources:
+      - path: GudiniTunnel
+      - path: Shared
+    info:
+      path: GudiniTunnel/Info.plist
+      properties:
+        CFBundleDisplayName: Gudini Tunnel
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.networkextension.packet-tunnel
+          NSExtensionPrincipalClass: $(PRODUCT_MODULE_NAME).PacketTunnelProvider
+    entitlements:
+      path: GudiniTunnel/GudiniTunnel.entitlements
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.gudini.vpn.tunnel
+        INFOPLIST_FILE: GudiniTunnel/Info.plist
+        SKIP_INSTALL: true
+        APPLICATION_EXTENSION_API_ONLY: true
+    dependencies:
+      - sdk: NetworkExtension.framework
+      - sdk: libresolv.tbd

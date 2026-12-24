@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gudini · Предпросмотр iOS</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% 35%,#342a4b,#13121b 72%);height:100dvh;display:grid;place-items:center;font:14px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#f6f4ff;color-scheme:dark;overflow:hidden}
+button,input,select{font:inherit;color:inherit;border:none;background:none;min-width:0}button,select{cursor:pointer}button{padding:0;font-weight:600;display:flex;align-items:center;justify-content:center;gap:6px}button:hover{filter:brightness(1.2)}button:active{opacity:.7}svg{width:18px;height:18px;flex:none}
+#frame{position:absolute;width:393px}article{height:852px;border-radius:49px;overflow:hidden;position:relative;background:#0d0c16;box-shadow:0 0 0 7px #050507,0 0 0 9px #65616c,0 24px 70px #0009}
+nav,.row,header,footer,label{display:flex;align-items:center;gap:8px}nav{height:59px;justify-content:space-between;padding:0 32px 0 48px;font-size:16px;font-weight:650;color:white}nav:before{content:"";position:absolute;left:50%;transform:translateX(-50%);background:black;width:124px;height:36px;border-radius:30px;top:11px}nav svg{width:76px;height:18px}
+article:after{content:"";position:absolute;bottom:8px;left:130px;width:133px;height:5px;border-radius:5px;background:white}
+main{height:770px;padding:12px 16px 36px;overflow:auto;scrollbar-width:none}
+header{font-weight:700;font-size:22px;letter-spacing:-.6px}.logo,#add,#power.on{background:linear-gradient(135deg,#d6c5ff,#aa85ff);color:#211437}.logo{border-radius:50%;width:30px;height:30px;display:grid;place-items:center;font-size:20px}
+small,.tile,#ping,#refresh,#sort{background:#252137;color:#d6c5ff;border-radius:10px;font-size:13px;font-weight:600}small{padding:2px 6px;font-size:11px;border-radius:6px;letter-spacing:0}aside{margin-left:auto;display:flex;gap:6px}.tile{width:34px;height:34px;border:1px solid #312d44}
+section{margin:18px 0;text-align:center;background:linear-gradient(#231a40,#1c1630,#151322);border-radius:24px;padding:18px;box-shadow:inset 0 0 0 1px #403359}
+.orbit{margin:6px auto 18px;width:210px;height:210px;display:grid;place-items:center;background:radial-gradient(circle,#ab81ff40 16px,#553a962e 62px,transparent 108px);position:relative}
+.orbit:before,.orbit>svg{position:absolute;width:176px;height:176px;border-radius:50%;border:1px solid #d6c5ff47;content:"";pointer-events:none}.orbit>svg{width:154px;height:154px;border:0}
+#power{width:118px;height:118px;border-radius:50%;background:radial-gradient(circle at top,#6c52ab 10px,#291e4c 100px);box-shadow:0 0 32px #ab81ff8c,inset 0 0 0 1.5px #d6c5ffbf}#power.on{box-shadow:0 0 52px #ab81ff99}#power svg{width:48px;height:48px}
+#phase{font-size:24px;font-weight:600;line-height:29px;letter-spacing:-.5px}#hint{color:#a49dbb;font-size:13px;margin:4px 0 18px;line-height:16px}#hint.time{color:#d6c5ff;font-size:14px;font-variant-numeric:tabular-nums}
+#add{width:100%;height:48px;border-radius:14px;font-size:17px}
+#active,.server,.search{background:#1b192a;border-radius:14px;box-shadow:inset 0 0 0 1px #312d44}
+#active{background:#100e1da6;border-radius:16px;padding:14px;font-size:15px;font-weight:600}#active .row{gap:10px;min-height:28px}#active .sub{border-top:1px solid #342c49;margin-top:10px;padding-top:10px;color:#c4b7e2;font-size:12px;font-weight:500;display:flex;justify-content:space-between}#active b{color:#d6c5ff;font-size:13px}
+h2{font-size:20px;font-weight:600;margin:0}#count{background:#30254b;padding:3px 8px;font-size:12px;border-radius:8px}#ping{margin-left:auto;padding:0 12px;height:32px}#refresh{width:34px;height:32px}.filters{margin:12px 0}.search{height:40px;padding:0 12px;border-radius:12px;color:#a49dbb;flex:1}input{flex:1;outline:none;color:white;padding:0}input::placeholder{color:#938ca7}#sort{height:40px;padding:0 12px;border-radius:12px;color:#f6f4ff;font-size:12px}
+.empty{display:grid;justify-items:center;gap:8px;color:#a49dbb;padding:36px 0;background:#1b192a99;border-radius:16px}.empty svg{width:32px;height:32px}
+.server{padding:12px 14px;gap:12px;width:100%;margin-bottom:9px;text-align:left;justify-content:start}.server.selected{background:#261e41;box-shadow:inset 0 0 0 1.4px #d6c5ffbf}.server span{flex:1}.server em{color:#a49dbb;display:block;font:normal 12px "Segoe UI",sans-serif;margin-top:3px}.server b{color:#6be6b0;background:#0d0c16cc;padding:5px 9px;border-radius:8px;font-size:12px}.flag{width:31px;height:21px;border-radius:3px;box-shadow:inset 0 0 0 1px #ffffff18}
+footer{justify-content:center;margin-top:26px}footer button{padding:9px 14px;border-radius:18px;color:#c4b7e2}footer .chosen{background:#46385f;color:white}p{text-align:center;color:#bbb4cc;margin:10px 0 0;font-size:13px}
+#warning{background:#ff6b8b25;padding:12px;border-radius:12px;margin-top:16px;font-size:13px}
+#sheet{position:absolute;inset:56px 0 0;background:#1c1c1e;border-radius:18px;padding:18px;overflow:auto;scrollbar-width:none;box-shadow:0 -20px 50px #0008}#sheet h1{font-size:31px;margin:14px 0}#sheet button,select{color:#d6c5ff}#done{margin-left:auto;font-size:17px}h3{color:#aaa5b5;font-size:13px;font-weight:400;text-transform:uppercase;margin:26px 14px 7px}label{background:#2c2c2e;padding:12px 14px;justify-content:space-between;font-size:15px;min-height:46px}label+label{border-top:1px solid #444}label:not(label+label){border-radius:12px 12px 0 0}label:not(:has(+label)){border-bottom-left-radius:12px;border-bottom-right-radius:12px}input[type=checkbox]{appearance:none;flex:none;width:46px;height:28px;background:#555;border-radius:18px;padding:2px;cursor:pointer}input:checked{background:#ab81ff}input[type=checkbox]:before{display:block;content:"";background:white;width:24px;height:24px;border-radius:50%}input:checked:before{margin-left:auto}select{max-width:65%;background:#2c2c2e} [hidden]{display:none!important}
+</style>
+<div id="frame"><article>
+<nav>9:41<svg viewBox="0 0 76 18" fill="white"><path d="M1 15v-4h3v4zm5 0V8h3v7zm5 0V5h3v10zm5 0V2h3v13z"/><path d="M24 6Q33 -2 42 6l-2 2Q33 2 26 8zm3.5 3.5q5.5-5 11 0l-2 2q-3.5-3-7 0zM31 13q2-2 4 0l-2 2z"/><rect x="48" y="3" width="24" height="12" rx="3.5" stroke="white" fill="none" opacity=".6"/><rect x="50" y="5" width="20" height="8" rx="2"/><path d="M74 7q3 2 0 4"/></svg></nav>
+<main><header><div class="logo">✦</div>Gudini<small>1.8.3</small><aside></aside></header>
+<button id="warning" hidden onclick="this.hidden=true">Сначала добавьте сервер или подписку.　×</button>
+<section><div class="orbit"><svg viewBox="0 0 154 154"><circle cx="77" cy="77" r="76" stroke="#d6c5ff52" stroke-dasharray="4 7" fill="none"/></svg><button id="power" aria-label="Подключение"></button></div>
+<div id="phase">Отключено</div><div id="hint"></div><button id="add" onclick="openSheet(1)">⊕ Добавить подписку или ключ</button><div id="active"></div></section>
+<div class="row"><h2>Серверы</h2><small id="count"></small><button id="ping">Пинг</button><button id="refresh" title="Обновить"></button></div>
+<div class="row filters"><div class="row search"><input id="query" type="search" placeholder="Поиск по названию или адресу"></div><button id="sort">Пинг ↑</button></div>
+<div id="list"></div></main><div id="sheet" hidden><button id="done" onclick="closeSheet()">Готово</button><h1></h1><div id="body"></div></div></article>
+<footer><button onclick="mode(false)">Первый запуск</button><button onclick="mode(true)">С серверами</button></footer>
+<p>Предпросмотр iOS · VPN не подключается</p></div>
+<script>
+const $=s=>document.querySelector(s),icon=(d,w=2)=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="'+w+'" stroke-linecap="round" stroke-linejoin="round"><path d="'+d+'"/></svg>'
+const titles=['Правила','Подписки','Настройки','Журнал']
+const rect='M4 4h16q2 0 2 2v12q0 2-2 2H4q-2 0-2-2V6q0-2 2-2Z'
+const icons=[rect+'M6 9h.2M6 15h.2M10 9h8M10 15h8',rect+'M2 9h20M6 15h4','M10 2h4l.6 2.7 2 .9 2.5-1.3 2 3.4-2 2 .3 2.3 2.4 1.5-1.3 3.7-2.8-.2-1.6 1.6.1 2.6-4 1-1.2-2.5-2.3-.6-2.3 1.4-2.6-3 1.4-2.3-.7-2.2-2.6-.9.4-4 2.8-.2 1.4-1.8-.7-2.5 3.5-1.4ZM15.5 12a3.5 3.5 0 1 1-7 0 3.5 3.5 0 1 1 7 0','M1 13h6l3-10 4 18 3-10 2 2h4']
+$('aside').innerHTML=titles.map((t,i)=>'<button class="tile" title="'+t+'" onclick="openSheet('+i+')">'+icon(icons[i],1.7)+'</button>').join('')
+$('#power').innerHTML=icon('M12 2v10M6.6 5.7a9 9 0 1 0 10.8 0',2.6)
+$('#ping').insertAdjacentHTML('afterbegin',icon('M2 12h3m3-5v10m4-15v20m4-15v10m3-5h3'))
+$('#refresh').innerHTML=icon('M19 8a8 8 0 1 0 1 7M19 3v5h-5')
+$('.search').insertAdjacentHTML('afterbegin',icon('M16 10a6.5 6.5 0 1 1-13 0 6.5 6.5 0 1 1 13 0M14 15l7 7',2.6))
+const servers=[
+['Хельсинки','VLESS · TCP · REALITY',32,'white 39%,#16458a 39% 61%,white 61%','fi'],
+['Амстердам','Trojan · WS · TLS',57,'#ba2134 33%,white 33% 66%,#224797 66%','nl'],
+['Франкфурт','VLESS · TCP · TLS',68,'black 33%,#ef3030 33% 66%,#ffcf00 66%','de'],
+['Варшава','WireGuard',93,'white 50%,#dc143c 50%','pl'],
+['Вена','VMess · WS · TLS',105,'#df2335 33%,white 33% 66%,#df2335 66%','at']]
+let current,started=0,byPing=true,logs=[],rows=[]
+function mode(full){
+ current=full?servers[0]:null;started=0;logs=[];$('#query').value='';$('#warning').hidden=true
+ document.querySelectorAll('footer button').forEach((b,i)=>b.classList.toggle('chosen',i===+full))
+ $('main').scrollTop=0;closeSheet();draw()
+}
+const flag=s=>'<div class="flag" style="background:'+(s[4]=='fi'?'linear-gradient(to right,transparent 28%,#16458a 28% 42%,transparent 42%),':'')+'linear-gradient('+s[3]+')"></div>'
+function draw(){
+ $('#phase').textContent=started?'Подключено':'Отключено'
+ $('#power').classList.toggle('on',!!started);$('#hint').classList.toggle('time',!!started)
+ $('#hint').textContent=current?'Нажмите кнопку для подключения':'Добавьте сервер в подписках';tick()
+ $('#add').hidden=!!current;$('#active').hidden=!current
+ if(current)$('#active').innerHTML='<div class="row">'+flag(current)+current[0]+'</div><div class="sub">'+current[1]+'<b>'+current[2]+' мс</b></div>'
+ $('#count').textContent=current?servers.length:0
+ const q=$('#query').value.trim().toLowerCase()
+ const hits=current?servers.filter(s=>(s[0]+' '+s[1]+' '+s[4]+'.example.com').toLowerCase().includes(q)).sort((a,b)=>byPing?a[2]-b[2]:a[0].localeCompare(b[0],'ru')):[]
+ $('#list').innerHTML=hits.map(s=>'<button class="server '+(s===current?'selected':'')+'" onclick="choose('+servers.indexOf(s)+')">'+flag(s)+'<span>'+s[0]+'<em>'+s[1]+'</em></span>'+(s===current?'<small style="border-radius:50%;background:#d6c5ff;color:#261e41;font-size:13px;padding:0;width:18px;height:18px;text-align:center">✓</small>':'')+'<b style="color:'+(s[2]<90?'#6be6b0':'#d6c5ff')+'">'+s[2]+' мс</b></button>').join('')||'<div class="empty">'+icon('M3 4h18v6H3zM3 14h18v6H3zM6 7h1M6 17h1M17 7h1M17 17h1',1.6)+(current?'Ничего не найдено':'Список серверов пуст')+'</div>'
+}
+function choose(i){current=servers[i];started=0;draw()}
+function tick(){if(started)$('#hint').textContent=new Date(Date.now()-started).toISOString().slice(11,19)}
+setInterval(tick,500)
+$('#power').onclick=()=>{if(!current){$('#warning').hidden=false;return}
+ started=started?0:Date.now();draw();logs.unshift(new Date().toLocaleTimeString('ru')+'　'+$('#phase').textContent+' · '+current[0])}
+$('#query').oninput=draw
+$('#sort').onclick=()=>{byPing=!byPing;$('#sort').textContent=byPing?'Пинг ↑':'Имя ↑';draw()}
+$('#ping').onclick=$('#refresh').onclick=function(){this.querySelector('svg').animate([{transform:'rotate(0)'},{transform:'rotate(360deg)'}],500);if(current)servers.forEach(s=>s[2]+=Math.round(Math.random()*6)-3);draw()}
+const sw=(t,on=false)=>t+'<input type="checkbox" '+(on?'checked':'')+'>'
+const pick=(t,...opts)=>t+'<select>'+opts.map(o=>'<option>'+o+'</option>').join('')+'</select>'
+const group=(t,...items)=>'<h3>'+t+'</h3>'+items.map(x=>'<label>'+x+'</label>').join('')
+function openSheet(i){
+ $('#sheet').hidden=false;$('#sheet').scrollTop=0;$('h1').textContent=titles[i]
+ if(!rows[i]){rows[i]=document.createElement('div')
+ rows[i].innerHTML=[
+ group('Режим маршрутизации',pick('Режим','Кроме локальной сети','Весь трафик','Обход РФ (.ru / .рф)'))+group('Новое правило',pick('Тип','Домен','Ключевое слово','IP / CIDR'),'<input id="domain" placeholder="example.com или 192.168.1.0/24">',pick('Действие','Через VPN','Напрямую','Блокировать'),'<button onclick="addRule()">Добавить правило</button>')+'<div id="rules">'+group('Пользовательские правила (0)','Правил пока нет')+'</div>',
+ '<p>Используются только тестовые данные</p>'+group('Добавить подписку','Основная','https://example.com/demo','<button onclick="mode(true)">⊕ Загрузить подписку</button>')+group('Импорт одного ключа','vless://…','<button onclick="mode(true)">Добавить сервер</button>')+group('Мои подписки ('+(current?1:0)+')',current?'Основная · 5 серв. <button onclick="mode(false)">Удалить</button>':'Подписок пока нет'),
+ group('Сеть и DNS',pick('DNS-резолвер','Cloudflare (1.1.1.1)','Google (8.8.8.8)','Quad9 (9.9.9.9)','Системный DNS'),sw('Обход локальной сети (LAN)',true),sw('Kill Switch (strict route)'),sw('Автоподключение (On Demand)'))+group('Подписки',sw('Передавать HWID при обновлении',true))+group('О приложении','Версия <span>1.8.3 (iOS)</span>','Ядро туннеля <span>sing-box (Libbox)</span>','App Group <span>group.com.gudini.vpn</span>'),
+ '<button onclick="logs=[];openSheet(3)">Очистить</button>'+group('',...(logs.length?logs:['Журнал пуст']))
+ ][i]}
+ $('#body').replaceChildren(rows[i]);if(i%2)rows[i]=null
+}
+function addRule(){let d=$('#domain');if(!d.value.trim())return
+ if(!$('#rules input'))$('#rules label').remove()
+ let l=document.createElement('label');l.innerHTML=sw('',true);l.prepend(d.value);$('#rules').append(l);d.value='';$('#rules h3').textContent='Пользовательские правила ('+document.querySelectorAll('#rules input').length+')'}
+function closeSheet(){$('#sheet').hidden=true}
+onkeydown=e=>{if(e.key==='Escape')closeSheet()}
+onresize=()=>$('#frame').style.transform='scale('+Math.min((innerWidth-24)/393,(innerHeight-34)/946,1)+')'
+onresize();mode(location.hash!=='#empty')
+</script></html>

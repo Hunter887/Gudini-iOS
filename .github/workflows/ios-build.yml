@@ -1,0 +1,82 @@
+name: Build Gudini iOS
+
+on:
+  push:
+    branches: [ main, master, ios ]
+  pull_request:
+    branches: [ main, master, ios ]
+  workflow_dispatch:
+
+jobs:
+  build-simulator:
+    name: Compile Full App (Simulator Check)
+    runs-on: macos-15
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Select Xcode
+        run: |
+          xcodebuild -version
+          sudo xcode-select -p
+
+      - name: Install XcodeGen
+        run: brew install xcodegen
+
+      - name: Generate Xcode project
+        run: xcodegen generate
+
+      - name: Build for iOS Simulator (unsigned compile check)
+        run: |
+          xcodebuild build \
+            -project Gudini.xcodeproj \
+            -scheme Gudini \
+            -configuration Debug \
+            -destination 'generic/platform=iOS Simulator' \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY="" \
+            ONLY_ACTIVE_ARCH=NO
+
+  build-ui-ipa:
+    name: Build Gudini-UI.ipa (for Sideloadly / AltStore)
+    runs-on: macos-15
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install XcodeGen
+        run: brew install xcodegen
+
+      - name: Generate Xcode project
+        run: xcodegen generate
+
+      - name: Build unsigned arm64 device app (no NetworkExtension)
+        run: |
+          xcodebuild build \
+            -project Gudini.xcodeproj \
+            -scheme GudiniUI \
+            -configuration Release \
+            -sdk iphoneos \
+            -destination 'generic/platform=iOS' \
+            -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY="" \
+            ONLY_ACTIVE_ARCH=NO
+
+      - name: Package Gudini-UI.ipa
+        run: |
+          mkdir -p Payload
+          cp -r build/Build/Products/Release-iphoneos/GudiniUI.app Payload/GudiniUI.app
+          zip -qr Gudini-UI.ipa Payload
+          ls -lh Gudini-UI.ipa
+
+      - name: Upload Gudini-UI.ipa artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Gudini-UI-ipa
+          path: Gudini-UI.ipa
+          retention-days: 30

@@ -1,0 +1,21 @@
+# Xcode generated files
+Gudini.xcodeproj/
+*.xcworkspace/
+DerivedData/
+build/
+*.ipa
+*.dSYM.zip
+*.dSYM
+*.xcuserdata
+
+# Embedded binaries (fetch during CI or locally)
+Frameworks/Libbox.xcframework/
+
+# Signing / local secrets
+*.mobileprovision
+*.p12
+*.cer
+.env
+
+# macOS
+.DS_Store
